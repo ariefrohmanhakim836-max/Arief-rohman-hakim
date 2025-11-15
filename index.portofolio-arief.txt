@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arief Rohman Hakim - Portofolio</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(15, 95, 92, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(15, 95, 92, 0.3);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #E0B34C;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #E0B34C;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #E0B34C;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0F5F5C 0%, #1a7a76 100%);
+            color: white;
+            text-align: center;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23E0B34C" opacity="0.1"><circle cx="100" cy="50" r="30"/><circle cx="300" cy="20" r="20"/><circle cx="500" cy="70" r="25"/><circle cx="700" cy="30" r="15"/><circle cx="900" cy="60" r="35"/></svg>') repeat;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid #E0B34C;
+            margin: 0 auto 2rem;
+            background: linear-gradient(45deg, #E0B34C, #f4d373);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #0F5F5C;
+            box-shadow: 0 10px 30px rgba(224, 179, 76, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            color: #E0B34C;
+            font-weight: 500;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #E0B34C;
+            color: #0F5F5C;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(224, 179, 76, 0.4);
+        }
+
+        .cta-button:hover {
+            background: #0F5F5C;
+            color: #E0B34C;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(15, 95, 92, 0.4);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #0F5F5C;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #E0B34C;
+        }
+
+        /* Profile Section */
+        .profile {
+            background: #f8f9fa;
+        }
+
+        .profile-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .profile-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(15, 95, 92, 0.1);
+            border-top: 4px solid #E0B34C;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card a:hover .stat-number {
+            color: #E0B34C;
+            transform: scale(1.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card a:hover .stat-label {
+            color: #0F5F5C;
+            font-weight: 600;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0F5F5C;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 3rem;
+        }
+
+        .personality-traits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .trait-card {
+            background: linear-gradient(135deg, #0F5F5C, #1a7a76);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .trait-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .trait-icon {
+            font-size: 3rem;
+            color: #E0B34C;
+            margin-bottom: 1rem;
+        }
+
+        .trait-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .trait-description {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        /* Hobbies Section */
+        .hobbies {
+            background: #f8f9fa;
+        }
+
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .hobby-card {
+            background: #0F5F5C;
+            color: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hobby-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(224, 179, 76, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .hobby-card:hover::before {
+            opacity: 1;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(15, 95, 92, 0.3);
+        }
+
+        .hobby-icon {
+            font-size: 4rem;
+            color: #E0B34C;
+            margin-bottom: 1.5rem;
+        }
+
+        .hobby-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hobby-description {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(45deg, #0F5F5C, #E0B34C);
+            border-radius: 15px;
+            border: 3px solid #E0B34C;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 95, 92, 0.9);
+            color: #E0B34C;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover::after {
+            transform: translateY(0);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: #f8f9fa;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #0F5F5C;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .contact-item svg {
+            width: 24px;
+            height: 24px;
+            margin-right: 1rem;
+            color: #E0B34C;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(15, 95, 92, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #0F5F5C;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0F5F5C;
+            box-shadow: 0 0 0 3px rgba(15, 95, 92, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: #E0B34C;
+            color: #0F5F5C;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .submit-btn:hover {
+            background: #0F5F5C;
+            color: #E0B34C;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(15, 95, 92, 0.3);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0F5F5C;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .footer p {
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-link {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: #E0B34C;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0F5F5C;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(224, 179, 76, 0.3);
+        }
+
+        /* Loading State */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #0F5F5C;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Messages */
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #0F5F5C;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 2px 10px rgba(15, 95, 92, 0.3);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hobbies-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .personality-traits {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 100px 0 60px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .contact-form {
+                padding: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Header -->
+  <header class="header">
+   <nav class="nav container">
+    <div class="logo">
+     ARH
+    </div>
+    <ul class="nav-menu" id="navMenu">
+     <li><a href="#beranda" class="nav-link">Beranda</a></li>
+     <li><a href="#tentang" class="nav-link">Tentang</a></li>
+     <li><a href="#hobi" class="nav-link">Hobi</a></li>
+     <li><a href="#galeri" class="nav-link">Galeri</a></li>
+     <li><a href="#kontak" class="nav-link">Kontak</a></li>
+    </ul><button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+   </nav>
+  </header><!-- Hero Section -->
+  <section id="beranda" class="hero">
+   <div class="container">
+    <div class="hero-content">
+     <div class="profile-image">
+      👨‍🎓
+     </div>
+     <h1 id="mainTitle">Arief Rohman Hakim</h1>
+     <p class="tagline" id="tagline">Pelajar yang Penuh Semangat &amp; Pecinta Alam</p><a href="#tentang" class="cta-button">Kenali Saya Lebih Dekat</a>
+    </div>
+   </div>
+  </section><!-- Profile Section -->
+  <section id="profil" class="section profile">
+   <div class="container">
+    <h2 class="section-title">Profil Singkat</h2>
+    <div class="profile-content">
+     <p class="profile-text" id="profileText">Saya adalah seorang pelajar berusia 15 tahun yang bersekolah di Islamic Boarding School Padepokan Kyai Mudrikah Kembang Kuning, Indonesia. Sebagai individu yang disiplin dan memiliki rasa ingin tahu yang tinggi, saya selalu antusias untuk mempelajari hal-hal baru dan mengeksplorasi berbagai pengalaman. Saya sangat aktif dalam berbagai kegiatan dan memiliki minat yang besar terhadap aktivitas outdoor serta keindahan alam yang memberikan ketenangan jiwa.</p>
+     <div class="profile-stats">
+      <div class="stat-card">
+       <div class="stat-number">
+        15
+       </div>
+       <div class="stat-label">
+        Tahun
+       </div>
+      </div>
+      <div class="stat-card"><a href="https://padepokankyaimudrikah.net/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block;">
+        <div class="stat-number">
+         🏫
+        </div>
+        <div class="stat-label">
+         Pelajar Boarding School
+        </div></a>
+      </div>
+      <div class="stat-card"><a href="https://instagram.com/ari3f_rhm" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block;">
+        <div class="stat-number">
+         📷
+        </div>
+        <div class="stat-label">
+         @ari3f_rhm
+        </div></a>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- About Section -->
+  <section id="tentang" class="section about">
+   <div class="container">
+    <h2 class="section-title">Tentang Saya</h2>
+    <div class="about-content">
+     <p class="about-text" id="aboutText">Kepribadian saya sangat mencerminkan kecintaan terhadap kedamaian dan keharmonisan. Saya adalah seseorang yang sangat menikmati suasana alam dan menemukan inspirasi dari keindahan lingkungan sekitar. Dengan jiwa petualang yang selalu ingin mencoba hal-hal baru, saya percaya bahwa setiap pengalaman adalah kesempatan untuk belajar dan berkembang. Semangat dan energi positif yang saya miliki membantu saya dalam menghadapi berbagai tantangan dengan optimisme dan determinasi yang kuat.</p>
+     <div class="personality-traits">
+      <div class="trait-card">
+       <div class="trait-icon">
+        🕊️
+       </div>
+       <div class="trait-title">
+        Penyuka Kedamaian
+       </div>
+       <div class="trait-description">
+        Menghargai ketenangan dan harmoni dalam setiap aspek kehidupan
+       </div>
+      </div>
+      <div class="trait-card">
+       <div class="trait-icon">
+        🌿
+       </div>
+       <div class="trait-title">
+        Pecinta Alam
+       </div>
+       <div class="trait-description">
+        Menemukan inspirasi dan kebahagiaan dari keindahan alam
+       </div>
+      </div>
+      <div class="trait-card">
+       <div class="trait-icon">
+        🚀
+       </div>
+       <div class="trait-title">
+        Suka Hal Baru
+       </div>
+       <div class="trait-description">
+        Selalu antusias untuk mengeksplorasi pengalaman baru
+       </div>
+      </div>
+      <div class="trait-card">
+       <div class="trait-icon">
+        ⚡
+       </div>
+       <div class="trait-title">
+        Energi Positif
+       </div>
+       <div class="trait-description">
+        Membawa semangat dan optimisme dalam setiap aktivitas
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Hobbies Section -->
+  <section id="hobi" class="section hobbies">
+   <div class="container">
+    <h2 class="section-title">Hobi &amp; Minat</h2>
+    <div class="hobbies-grid">
+     <div class="hobby-card">
+      <div class="hobby-icon">
+       🏐
+      </div>
+      <div class="hobby-title">
+       Voli
+      </div>
+      <div class="hobby-description">
+       Olahraga tim yang mengajarkan kerjasama, koordinasi, dan sportivitas. Saya menikmati dinamika permainan dan semangat kompetitif yang sehat.
+      </div>
+     </div>
+     <div class="hobby-card">
+      <div class="hobby-icon">
+       🏓
+      </div>
+      <div class="hobby-title">
+       Tenis Meja
+      </div>
+      <div class="hobby-description">
+       Permainan yang melatih refleks, konsentrasi, dan ketepatan. Saya suka tantangan mental dan fisik yang ditawarkan olahraga ini.
+      </div>
+     </div>
+     <div class="hobby-card">
+      <div class="hobby-icon">
+       🌄
+      </div>
+      <div class="hobby-title">
+       Menikmati Alam
+      </div>
+      <div class="hobby-description">
+       Menghabiskan waktu di alam terbuka memberikan ketenangan jiwa dan inspirasi. Saya suka mengamati keindahan ciptaan Tuhan.
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Gallery Section -->
+  <section id="galeri" class="section gallery">
+   <div class="container">
+    <h2 class="section-title">Galeri</h2>
+    <div class="gallery-grid">
+     <div class="gallery-item" data-label="Aktivitas Sekolah">
+      📚
+     </div>
+     <div class="gallery-item" data-label="Olahraga Voli">
+      🏐
+     </div>
+     <div class="gallery-item" data-label="Tenis Meja">
+      🏓
+     </div>
+     <div class="gallery-item" data-label="Kegiatan Outdoor">
+      🌲
+     </div>
+     <div class="gallery-item" data-label="Momen Belajar">
+      ✏️
+     </div>
+     <div class="gallery-item" data-label="Keindahan Alam">
+      🌅
+     </div>
+    </div>
+   </div>
+  </section><!-- Contact Section -->
+  <section id="kontak" class="section contact">
+   <div class="container">
+    <h2 class="section-title">Hubungi Saya</h2>
+    <div class="contact-content">
+     <div class="contact-info">
+      <h3>Informasi Kontak</h3>
+      <div class="contact-item">
+       <svg fill="currentColor" viewbox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path> <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+       </svg><span id="contactEmail">arief.rohman@example.com</span>
+      </div>
+      <div class="contact-item">
+       <svg fill="currentColor" viewbox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+       </svg><span id="contactPhone">+62 812-3456-7890</span>
+      </div>
+      <div class="contact-item">
+       <svg fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+       </svg><span>Islamic Boarding School PKMKK, Indonesia</span>
+      </div>
+      <div class="contact-item">
+       <svg fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+       </svg><span>15 Tahun</span>
+      </div>
+     </div>
+     <form class="contact-form" id="contactForm">
+      <div id="messageContainer"></div>
+      <div class="form-group"><label for="name">Nama Lengkap</label> <input type="text" id="name" name="name" required>
+      </div>
+      <div class="form-group"><label for="email">Email</label> <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-group"><label for="message">Pesan</label> <textarea id="message" name="message" placeholder="Tulis pesan Anda di sini..." required></textarea>
+      </div><button type="submit" class="submit-btn" id="submitBtn"> <span id="submitText">Kirim Pesan</span> <span id="loadingSpinner" class="loading" style="display: none;"></span> </button>
+     </form>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="footer">
+   <div class="container">
+    <p>© 2024 Arief Rohman Hakim. Semua hak dilindungi.</p>
+    <p>Dibuat dengan ❤️ dan semangat untuk berbagi</p>
+    <div class="social-links"><a href="#" class="social-link" target="_blank" rel="noopener noreferrer">📧</a> <a href="#" class="social-link" target="_blank" rel="noopener noreferrer">📱</a> <a href="#" class="social-link" target="_blank" rel="noopener noreferrer">🌐</a>
+    </div>
+   </div>
+  </footer>
+  <script>
+        // Configuration object
+        const defaultConfig = {
+            main_title: "Arief Rohman Hakim",
+            tagline: "Pelajar yang Penuh Semangat & Pecinta Alam",
+            profile_text: "Saya adalah seorang pelajar berusia 15 tahun yang bersekolah di Islamic Boarding School Padepokan Kyai Mudrikah Kembang Kuning, Indonesia. Sebagai individu yang disiplin dan memiliki rasa ingin tahu yang tinggi, saya selalu antusias untuk mempelajari hal-hal baru dan mengeksplorasi berbagai pengalaman. Saya sangat aktif dalam berbagai kegiatan dan memiliki minat yang besar terhadap aktivitas outdoor serta keindahan alam yang memberikan ketenangan jiwa.",
+            about_text: "Kepribadian saya sangat mencerminkan kecintaan terhadap kedamaian dan keharmonisan. Saya adalah seseorang yang sangat menikmati suasana alam dan menemukan inspirasi dari keindahan lingkungan sekitar. Dengan jiwa petualang yang selalu ingin mencoba hal-hal baru, saya percaya bahwa setiap pengalaman adalah kesempatan untuk belajar dan berkembang. Semangat dan energi positif yang saya miliki membantu saya dalam menghadapi berbagai tantangan dengan optimisme dan determinasi yang kuat.",
+            contact_email: "arief.rohman@example.com",
+            contact_phone: "+62 812-3456-7890",
+            background_color: "#0F5F5C",
+            surface_color: "#ffffff",
+            text_color: "#333333",
+            primary_action_color: "#E0B34C",
+            secondary_action_color: "#1a7a76"
+        };
+
+        // Data storage
+        let currentRecordCount = 0;
+        let allMessages = [];
+
+        // Data SDK Handler
+        const dataHandler = {
+            onDataChanged(data) {
+                allMessages = data;
+                currentRecordCount = data.length;
+            }
+        };
+
+        // Element SDK Implementation
+        async function onConfigChange(config) {
+            // Update text content
+            const mainTitle = document.getElementById('mainTitle');
+            if (mainTitle) {
+                mainTitle.textContent = config.main_title || defaultConfig.main_title;
+            }
+
+            const tagline = document.getElementById('tagline');
+            if (tagline) {
+                tagline.textContent = config.tagline || defaultConfig.tagline;
+            }
+
+            const profileText = document.getElementById('profileText');
+            if (profileText) {
+                profileText.textContent = config.profile_text || defaultConfig.profile_text;
+            }
+
+            const aboutText = document.getElementById('aboutText');
+            if (aboutText) {
+                aboutText.textContent = config.about_text || defaultConfig.about_text;
+            }
+
+            const contactEmail = document.getElementById('contactEmail');
+            if (contactEmail) {
+                contactEmail.textContent = config.contact_email || defaultConfig.contact_email;
+            }
+
+            const contactPhone = document.getElementById('contactPhone');
+            if (contactPhone) {
+                contactPhone.textContent = config.contact_phone || defaultConfig.contact_phone;
+            }
+
+            // Update colors
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const surfaceColor = config.surface_color || defaultConfig.surface_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+            const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+            // Apply background color to header and hero
+            const header = document.querySelector('.header');
+            if (header) {
+                header.style.background = `rgba(${hexToRgb(backgroundColor)}, 0.95)`;
+            }
+
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${secondaryActionColor} 100%)`;
+            }
+
+            // Apply surface color to cards and forms
+            const surfaceElements = document.querySelectorAll('.about, .contact-form, .stat-card');
+            surfaceElements.forEach(el => {
+                el.style.backgroundColor = surfaceColor;
+            });
+
+            // Apply text color
+            const textElements = document.querySelectorAll('.section-title, h3, .profile-text, .about-text, label');
+            textElements.forEach(el => {
+                el.style.color = textColor;
+            });
+
+            // Apply primary action color
+            const primaryElements = document.querySelectorAll('.cta-button, .submit-btn, .social-link, .logo, .tagline, .profile-image, .hobby-icon, .trait-icon');
+            primaryElements.forEach(el => {
+                if (el.classList.contains('cta-button') || el.classList.contains('submit-btn') || el.classList.contains('social-link')) {
+                    el.style.backgroundColor = primaryActionColor;
+                } else {
+                    el.style.color = primaryActionColor;
+                }
+            });
+
+            // Apply secondary action color to trait cards and hobby cards
+            const secondaryElements = document.querySelectorAll('.trait-card, .hobby-card, .footer');
+            secondaryElements.forEach(el => {
+                if (el.classList.contains('footer')) {
+                    el.style.backgroundColor = backgroundColor;
+                } else {
+                    el.style.background = `linear-gradient(135deg, ${backgroundColor}, ${secondaryActionColor})`;
+                }
+            });
+        }
+
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? 
+                `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}` : 
+                '15, 95, 92';
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.surface_color || defaultConfig.surface_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ surface_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ primary_action_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ secondary_action_color: value });
+                            }
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["main_title", config.main_title || defaultConfig.main_title],
+                ["tagline", config.tagline || defaultConfig.tagline],
+                ["profile_text", config.profile_text || defaultConfig.profile_text],
+                ["about_text", config.about_text || defaultConfig.about_text],
+                ["contact_email", config.contact_email || defaultConfig.contact_email],
+                ["contact_phone", config.contact_phone || defaultConfig.contact_phone]
+            ]);
+        }
+
+        // Initialize SDKs
+        async function initializeApp() {
+            // Initialize Data SDK
+            if (window.dataSdk) {
+                const initResult = await window.dataSdk.init(dataHandler);
+                if (!initResult.isOk) {
+                    console.error("Failed to initialize data SDK");
+                }
+            }
+
+            // Initialize Element SDK
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange,
+                    mapToCapabilities,
+                    mapToEditPanelValues
+                });
+            }
+        }
+
+        // Mobile menu functionality
+        function initializeMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navMenu = document.getElementById('navMenu');
+
+            if (mobileMenuBtn && navMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                });
+
+                // Close menu when clicking on a link
+                const navLinks = document.querySelectorAll('.nav-link');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        navMenu.classList.remove('active');
+                    });
+                });
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        function initializeSmoothScroll() {
+            const navLinks = document.querySelectorAll('.nav-link, .cta-button');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            const headerHeight = document.querySelector('.header').offsetHeight;
+                            const targetPosition = target.offsetTop - headerHeight;
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        }
+
+        // Contact form functionality
+        function initializeContactForm() {
+            const contactForm = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitText');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const messageContainer = document.getElementById('messageContainer');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+
+                    // Check data limit
+                    if (currentRecordCount >= 999) {
+                        showMessage('Maaf, batas maksimum 999 pesan telah tercapai. Silakan coba lagi nanti.', 'error');
+                        return;
+                    }
+
+                    // Show loading state
+                    submitBtn.disabled = true;
+                    submitText.style.display = 'none';
+                    loadingSpinner.style.display = 'inline-block';
+
+                    // Get form data
+                    const formData = new FormData(contactForm);
+                    const messageData = {
+                        id: Date.now().toString(),
+                        name: formData.get('name'),
+                        email: formData.get('email'),
+                        message: formData.get('message'),
+                        timestamp: new Date().toISOString()
+                    };
+
+                    try {
+                        // Save to Data SDK
+                        if (window.dataSdk) {
+                            const result = await window.dataSdk.create(messageData);
+                            
+                            if (result.isOk) {
+                                showMessage('Terima kasih! Pesan Anda telah berhasil dikirim.', 'success');
+                                contactForm.reset();
+                            } else {
+                                showMessage('Maaf, terjadi kesalahan saat mengirim pesan. Silakan coba lagi.', 'error');
+                            }
+                        } else {
+                            showMessage('Pesan berhasil dikirim! (Demo mode)', 'success');
+                            contactForm.reset();
+                        }
+                    } catch (error) {
+                        showMessage('Terjadi kesalahan. Silakan coba lagi.', 'error');
+                    } finally {
+                        // Reset button state
+                        submitBtn.disabled = false;
+                        submitText.style.display = 'inline';
+                        loadingSpinner.style.display = 'none';
+                    }
+                });
+            }
+        }
+
+        function showMessage(text, type) {
+            const messageContainer = document.getElementById('messageContainer');
+            if (messageContainer) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = type === 'success' ? 'success-message' : 'error-message';
+                messageDiv.textContent = text;
+                
+                messageContainer.innerHTML = '';
+                messageContainer.appendChild(messageDiv);
+                
+                // Auto-hide after 5 seconds
+                setTimeout(() => {
+                    if (messageContainer.contains(messageDiv)) {
+                        messageContainer.removeChild(messageDiv);
+                    }
+                }, 5000);
+            }
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeApp();
+            initializeMobileMenu();
+            initializeSmoothScroll();
+            initializeContactForm();
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99eb7058a391600f',t:'MTc2MzE3NTAwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
